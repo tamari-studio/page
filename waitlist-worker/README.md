@@ -8,7 +8,7 @@ What it does with a sign-up:
 
 - Checks that the request comes from a listed page (CORS and the `Origin` header).
 - Allows at most 5 posts per visitor IP per minute (Cloudflare's rate limiter; the IP is not stored).
-- Drops it silently when the hidden `website` field is filled in (a honeypot for bots).
+- Drops it silently when the hidden `nickname2` field is filled in (a honeypot for bots).
 - Checks the email, lower-cases it, and stores it once with `ref` (from `?ref=`), `plan` (the button
   that led to the form), the page origin and the time. A second sign-up with the same address
   changes nothing and gets the same answer, so the form doesn't reveal who is on the list.

@@ -1,8 +1,8 @@
 // The waitlist endpoint for the Tamari landing page (a Cloudflare Worker with one D1 database).
 //
 //   POST /join     Adds an email to the waitlist. Takes JSON (the page's script) or a plain form post
-//                  (the page without JavaScript). Fields: email, ref, plan, and `website`, a honeypot
-//                  that people never see and bots fill in.
+//                  (the page without JavaScript). Fields: email, ref, plan, and `nickname2`, a honeypot
+//                  that people never see and bots fill in (a name browsers don't autofill).
 //   GET  /export   The whole list as CSV, for Lennert. Needs `Authorization: Bearer <EXPORT_TOKEN>`.
 //
 // Only the page origins in PAGES may post (CORS and an Origin check). An address that is already on
@@ -66,16 +66,21 @@ async function join(request, env, { pages, origin, allowed, cors }) {
   }
   if (!fields || typeof fields !== 'object') return reply(false, 400, 'body')
 
-  if (String(fields.website || '').trim()) return reply(true, 200) // the honeypot: answer as if it worked, store nothing
+  if (String(fields.nickname2 || '').trim()) return reply(true, 200) // the honeypot: answer as if it worked, store nothing
 
   const email = String(fields.email || '').trim().toLowerCase()
   if (email.length > MAX_EMAIL || !EMAIL.test(email)) return reply(false, 400, 'email')
   const ref = String(fields.ref || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40)
   const plan = String(fields.plan || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 80)
 
-  await env.DB.prepare('INSERT INTO signups (email, ref, plan, page, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT (email) DO NOTHING')
-    .bind(email, ref, plan, origin, new Date().toISOString())
-    .run()
+  try {
+    await env.DB.prepare('INSERT INTO signups (email, ref, plan, page, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT (email) DO NOTHING')
+      .bind(email, ref, plan, origin, new Date().toISOString())
+      .run()
+  } catch (error) {
+    console.error('waitlist insert failed', error)
+    return reply(false, 500, 'store')
+  }
   return reply(true, 200)
 }
 
