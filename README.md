@@ -19,8 +19,8 @@ then open http://localhost:4173.
 
 ## Hosting
 
-Live at https://tamari-studio.github.io/page/ (GitHub Pages, from `main`, root folder). Every
-push to `main` publishes. All asset paths are relative, so the page works under that subpath.
+Live at https://tamari-studio.pages.dev (Cloudflare Pages). Publish with `./deploy-page.sh` from
+`main`; it uploads only the page's own files. GitHub Pages is switched off. All asset paths are relative.
 Browsers keep each file for up to 10 minutes, so every stylesheet and script in `index.html`
 carries `?v=`; change that value (the same everywhere) with each release, or a visitor can get a new
 script next to an old stylesheet.

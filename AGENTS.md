@@ -5,11 +5,13 @@ else on load is the GitHub star count (`stars.js`); it hides itself when it fail
 (`waitlist.js`) posts to the page's own Worker (`waitlist-worker/`), and only when someone sends it.
 Add no other. See README.md for what lives where.
 
-## Every push to main publishes
+## Publishing: Cloudflare Pages, by hand
 
-GitHub Pages serves `main` at https://tamari-studio.github.io/page/. A push to `main` is a
-release, so work on a branch and merge only when the owner says so. After pushing, check that the
-Pages build finished (`gh api repos/tamari-studio/page/pages/builds/latest`).
+Cloudflare Pages serves the page at https://tamari-studio.pages.dev (GitHub Pages is switched off
+since 2026-11-29; there is no custom domain until the owner buys tamari.studio). Work on a branch and
+merge only when the owner says so. A merge does not publish: after merging, run `./deploy-page.sh`
+from an up-to-date `main` and open the page to check it. The waitlist Worker deploys separately
+(`waitlist-worker/deploy.sh`).
 
 ## Change `?v=` with every release
 
