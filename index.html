@@ -7,9 +7,7 @@
        JavaScript. brand.js fills the same values in and warns in the console when they differ. -->
   <title>Tamari: Where your team’s software lives.</title>
   <meta name="description" data-brand="description" content="Tamari. Where your team’s software lives.">
-  <link rel="canonical" href="https://tamari.studio/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://tamari.studio/">
   <meta property="og:title" content="Tamari: Where your team’s software lives.">
   <meta property="og:description" content="Tamari. Where your team’s software lives.">
   <link rel="icon" data-brand="icon" href="data:,">
@@ -384,7 +382,7 @@
       <!-- The waitlist. Every "Join the waitlist" button leads here. Without JavaScript it is a plain
            post to the Worker (waitlist-worker/), which sends the visitor back to #joined or #not-joined;
            waitlist.js posts it in place and adds the button's plan and the page's ?ref=. -->
-      <form class="waitlist" id="waitlist" method="post" action="https://WAITLIST_URL/join" data-waitlist-form>
+      <form class="waitlist" id="waitlist" method="post" action="https://tamari-waitlist.lej-103.workers.dev/join" data-waitlist-form>
         <label class="waitlist__label" for="waitlist-email">Your work email</label>
         <div class="waitlist__row">
           <input class="waitlist__input" id="waitlist-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.com">

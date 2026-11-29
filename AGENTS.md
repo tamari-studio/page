@@ -7,7 +7,7 @@ Add no other. See README.md for what lives where.
 
 ## Every push to main publishes
 
-GitHub Pages serves `main` at https://tamari.studio/ (the `CNAME` file; the old address https://tamari-studio.github.io/page/ redirects there). A push to `main` is a
+GitHub Pages serves `main` at https://tamari-studio.github.io/page/. A push to `main` is a
 release, so work on a branch and merge only when the owner says so. After pushing, check that the
 Pages build finished (`gh api repos/tamari-studio/page/pages/builds/latest`).
 
