@@ -18,8 +18,9 @@ then open http://localhost:4173.
 
 ## Hosting
 
-Live at https://tamari-studio.github.io/page/ (GitHub Pages, from `main`, root folder). Every
-push to `main` publishes. All asset paths are relative, so the page works under that subpath.
+Live at https://tamari.studio/ (GitHub Pages, from `main`, root folder; the `CNAME` file holds the
+domain, and https://tamari-studio.github.io/page/ redirects there). Every push to `main` publishes.
+All asset paths are relative, so the page also works under a subpath.
 Browsers keep each file for up to 10 minutes, so every stylesheet and script in `index.html`
 carries `?v=`; change that value (the same everywhere) with each release, or a visitor can get a new
 script next to an old stylesheet.
