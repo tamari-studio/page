@@ -9,13 +9,14 @@ const BRAND = {
   name: 'Tamari', // chosen 2026-11-23; written with a capital T, also as the wordmark
   tagline: 'Where your team’s software lives.',
 
-  // Each button adds its own subject (data-subject in index.html).
+  // The "Talk to sales" buttons; each adds its own subject (data-subject in index.html). The
+  // "Join the waitlist" buttons lead to the waitlist form instead (waitlist.js).
   contactUrl: 'mailto:info@sunseekerlabs.dk',
 
   // The public GitHub repo the page links to (owner/name), and whose stars stars.js counts. The
   // links in index.html carry the same address, so they work without this script. A repo that is
   // private or missing has no count: stars.js shows none.
-  githubRepo: 'westsoever/tamaristudio',
+  githubRepo: 'tamari-studio/tamari',
 
   // The two typefaces: one for headlines, one for text. All are free web fonts
   // under the SIL Open Font License, self-hosted in site/fonts/ with their

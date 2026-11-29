@@ -1,0 +1,23 @@
+# The waitlist endpoint for the landing page. Deploy with ./deploy.sh (see README.md).
+name = "tamari-waitlist"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# The pages that may post to /join, each with the page URL a form post without JavaScript returns to.
+# Add an origin here (and redeploy) when the page moves.
+[vars]
+PAGES = '{"https://tamari-studio.github.io":"https://tamari-studio.github.io/page/","https://tamari.studio":"https://tamari.studio/","https://www.tamari.studio":"https://tamari.studio/"}'
+
+# deploy.sh creates the database (EU jurisdiction) and writes its id here.
+[[d1_databases]]
+binding = "DB"
+database_name = "tamari-waitlist"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# At most 5 posts to /join per visitor IP per minute.
+[[ratelimits]]
+name = "JOIN_LIMIT"
+namespace_id = "1709"
+simple = { limit = 5, period = 60 }
