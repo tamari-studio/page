@@ -16,9 +16,9 @@
   <!-- ?v= on every stylesheet and script: browsers keep each file up to 10 minutes (GitHub Pages),
        so a deploy could otherwise mix a new script with an old stylesheet. Change it with every
        release (the same value everywhere: sed -i '' 's/?v=[0-9][0-9-]*/?v=NEW/g' index.html). -->
-  <link rel="stylesheet" href="styles.css?v=20261125-3">
+  <link rel="stylesheet" href="styles.css?v=20261129-1">
   <!-- brand.js holds the name, tagline, mark, colours, typefaces and contact link. -->
-  <script src="brand.js?v=20261125-3"></script>
+  <script src="brand.js?v=20261129-1"></script>
   <!-- Marks that motion is wanted, before anything is painted (see styles.css). -->
   <script>matchMedia('(prefers-reduced-motion: reduce)').matches || (document.documentElement.dataset.motion = '')</script>
 </head>
@@ -63,17 +63,17 @@
     <div class="top__end">
       <!-- A plain link. stars.js adds the star count when GitHub answers; without it, or when GitHub
            does not answer, the link reads as it does here. -->
-      <a class="top__github" data-brand="github" data-github href="https://github.com/westsoever/tamaristudio" target="_blank" rel="noopener" aria-label="Tamari on GitHub (opens in a new tab)">
+      <a class="top__github" data-brand="github" data-github href="https://github.com/tamari-studio/tamari" target="_blank" rel="noopener" aria-label="Tamari on GitHub (opens in a new tab)">
         <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         <span class="top__github-label">GitHub</span>
         <span class="stars top__github-stars" data-stars hidden><span aria-hidden="true">★</span> <span data-stars-count></span></span>
         <span class="top__github-arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="button button--small" data-brand="contact" data-subject="Waitlist" href="#start">Join the waitlist</a>
+      <a class="button button--small" data-waitlist data-subject="Waitlist" href="#waitlist">Join the waitlist</a>
     </div>
   </header>
   <!-- Gathers the top bar into a pill once the page scrolls (top.js, styles.css "Top bar"). -->
-  <script src="top.js?v=20261125-3"></script>
+  <script src="top.js?v=20261129-1"></script>
 
   <main id="main">
     <section class="hero" data-drift="0">
@@ -97,7 +97,7 @@
             Someone asks for a tool in a sentence. A coding agent builds it as a page or a card. It
             shows up in the one workspace your team already has open, and you keep what people use.
           </p>
-          <a class="button" data-brand="contact" data-subject="Waitlist" href="#start">Join the waitlist</a>
+          <a class="button" data-waitlist data-subject="Waitlist" href="#waitlist">Join the waitlist</a>
         </div>
 
         <!-- The markup is the finished frame. demo.js plays the loop from the start. -->
@@ -333,7 +333,7 @@
               With annual billing. Billed monthly it is €19 a month.
               Every space, connector and usage report is included.
             </p>
-            <a class="button button--quiet" data-brand="contact" data-subject="Pricing: small organisations and startups" href="#start">Join the waitlist</a>
+            <a class="button button--quiet" data-waitlist data-subject="Pricing: small organisations and startups" href="#waitlist">Join the waitlist</a>
           </div>
           <div class="tier">
             <h3>For larger organisations</h3>
@@ -351,7 +351,7 @@
         </p>
         <p class="price__fine">
           Prices are per month in euro. You can also host Tamari yourself, under its open-source
-          license: <a data-brand="github" href="https://github.com/westsoever/tamaristudio" target="_blank" rel="noopener"><span data-brand="repo">github.com/westsoever/tamaristudio</span></a>.
+          license: <a data-brand="github" href="https://github.com/tamari-studio/tamari" target="_blank" rel="noopener"><span data-brand="repo">github.com/tamari-studio/tamari</span></a>.
         </p>
       </section>
 
@@ -369,7 +369,7 @@
             <h3>Cloud</h3>
             <p class="tier__when">Coming soon</p>
             <p>We host your copy. You sign up and manage it yourself.</p>
-            <a class="button button--quiet" data-brand="contact" data-subject="Waitlist: Cloud" href="#start">Join the waitlist</a>
+            <a class="button button--quiet" data-waitlist data-subject="Waitlist: Cloud" href="#waitlist">Join the waitlist</a>
           </div>
         </div>
       </section>
@@ -379,7 +379,24 @@
       <canvas class="lens close__lens" data-lens="close" aria-hidden="true"></canvas>
       <div class="glass close__glass" aria-hidden="true"></div>
       <h2 id="close-title">Start with the tool your team keeps asking for.</h2>
-      <a class="button" data-brand="contact" data-subject="Waitlist" href="#start">Join the waitlist</a>
+      <!-- The waitlist. Every "Join the waitlist" button leads here. Without JavaScript it is a plain
+           post to the Worker (waitlist-worker/), which sends the visitor back to #joined or #not-joined;
+           waitlist.js posts it in place and adds the button's plan and the page's ?ref=. -->
+      <form class="waitlist" id="waitlist" method="post" action="https://WAITLIST_URL/join" data-waitlist-form>
+        <label class="waitlist__label" for="waitlist-email">Your work email</label>
+        <div class="waitlist__row">
+          <input class="waitlist__input" id="waitlist-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.com">
+          <button class="button" type="submit">Join the waitlist</button>
+        </div>
+        <input type="hidden" name="plan" value="Waitlist">
+        <input type="hidden" name="ref" value="">
+        <div class="waitlist__trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="waitlist__fine">We only use it to tell you when Tamari opens. To be taken off the list, write to info@sunseekerlabs.dk.</p>
+        <div aria-live="polite">
+          <p class="waitlist__msg" id="joined">You’re on the list. We’ll write when Tamari opens.</p>
+          <p class="waitlist__msg waitlist__msg--error" id="not-joined">That didn’t work. Check the address and try again, or write to info@sunseekerlabs.dk.</p>
+        </div>
+      </form>
     </section>
   </main>
 
@@ -389,15 +406,17 @@
       <span data-brand="name">Tamari</span>
     </span>
     <span class="foot__links">
-      <a class="foot__github" data-brand="github" data-github href="https://github.com/westsoever/tamaristudio" target="_blank" rel="noopener" aria-label="Tamari on GitHub (opens in a new tab)">GitHub<span class="stars foot__stars" data-stars hidden> <span aria-hidden="true">★</span> <span data-stars-count></span></span></a>
+      <a class="foot__github" data-brand="github" data-github href="https://github.com/tamari-studio/tamari" target="_blank" rel="noopener" aria-label="Tamari on GitHub (opens in a new tab)">GitHub<span class="stars foot__stars" data-stars hidden> <span aria-hidden="true">★</span> <span data-stars-count></span></span></a>
       <a class="foot__agents" href="llms.txt">Are you an agent? Read llms.txt</a>
     </span>
   </footer>
 
-  <!-- The one request this page makes to anyone else: the star count (see stars.js). -->
-  <script src="stars.js?v=20261125-3"></script>
-  <script src="demo.js?v=20261125-3"></script>
-  <script src="motion.js?v=20261125-3"></script>
-  <script src="glass.js?v=20261125-3"></script>
+  <!-- The one request this page makes to anyone else on load: the star count (see stars.js). The
+       waitlist form posts to its Worker only when someone sends it (waitlist.js). -->
+  <script src="stars.js?v=20261129-1"></script>
+  <script src="waitlist.js?v=20261129-1"></script>
+  <script src="demo.js?v=20261129-1"></script>
+  <script src="motion.js?v=20261129-1"></script>
+  <script src="glass.js?v=20261129-1"></script>
 </body>
 </html>

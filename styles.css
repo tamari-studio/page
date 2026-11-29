@@ -406,6 +406,26 @@ html[data-motion] .demo:not([data-live]) .tile--fill { margin-left: 0; transitio
 .close__lens { left: 44%; top: -2rem; width: calc(56% + 16rem); height: 44rem; }
 .close__glass { z-index: -1; left: 60%; top: 5.5rem; width: 33rem; height: 26rem; --r: 12rem 12rem 3rem 12rem; }
 .close h2 { max-width: 15ch; margin-bottom: 2.5rem; }
+.button:disabled { opacity: 0.6; cursor: progress; }
+
+/* The waitlist form (waitlist.js). Its two answer lines show when the address ends in their id (the
+   Worker's redirect for a post without JavaScript) or when the script marks them .is-shown. */
+.waitlist { max-width: 34rem; }
+.waitlist__label { display: block; margin-bottom: 0.6rem; font-size: 0.9375rem; font-weight: 600; }
+.waitlist__row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.waitlist__input {
+  flex: 1 1 14rem; min-width: 0; height: 2.875rem; padding: 0 1.2rem; border: 0; border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent); color: var(--ink); font: inherit; font-size: 1rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.waitlist__input::placeholder { color: color-mix(in srgb, var(--soft) 75%, transparent); }
+.waitlist__input:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
+.waitlist__trap { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
+.waitlist__fine { margin-top: 0.8rem; font-size: 0.875rem; }
+.waitlist__msg { display: none; margin-top: 1rem; font-weight: 600; color: var(--deep); }
+.waitlist__msg--error { color: #b4232a; }
+.waitlist__msg:target, .waitlist__msg.is-shown { display: block; }
+.waitlist:has(.is-shown) .waitlist__msg:not(.is-shown) { display: none; }
 
 .foot { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.75rem 2.5rem; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--soft); }
 .foot .brand { color: var(--ink); font-size: 1.0625rem; }

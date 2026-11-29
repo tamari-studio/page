@@ -1,8 +1,9 @@
 # Agent notes for tamari-studio/page
 
 The Tamari landing page: plain HTML, CSS and a few scripts, no build step. The one request to anyone
-else is the GitHub star count (`stars.js`); it hides itself when it fails. Add no other.
-See README.md for what lives where.
+else on load is the GitHub star count (`stars.js`); it hides itself when it fails. The waitlist form
+(`waitlist.js`) posts to the page's own Worker (`waitlist-worker/`), and only when someone sends it.
+Add no other. See README.md for what lives where.
 
 ## Every push to main publishes
 

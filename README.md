@@ -1,8 +1,9 @@
 # Tamari landing page
 
 The landing page for Tamari: plain HTML, CSS and a few small scripts, with self-hosted OFL fonts.
-No build step. The page makes one request to anyone else: the star count on the GitHub links (see
-below). The name, tagline, mark, colours, contact link and GitHub repo live in `brand.js`.
+No build step. On load the page makes one request to anyone else: the star count on the GitHub links
+(see below). The waitlist form posts to its own Worker only when someone sends it (see "The
+waitlist"). The name, tagline, mark, colours, contact link and GitHub repo live in `brand.js`.
 
 Moved here from `westsoever/miso-miso` (`site/`) with its history.
 
@@ -23,7 +24,18 @@ push to `main` publishes. All asset paths are relative, so the page works under 
 Browsers keep each file for up to 10 minutes, so every stylesheet and script in `index.html`
 carries `?v=`; change that value (the same everywhere) with each release, or a visitor can get a new
 script next to an old stylesheet.
-The contact buttons open `info@sunseekerlabs.dk` (`contactUrl` in `brand.js`).
+The "Talk to sales" buttons open `info@sunseekerlabs.dk` (`contactUrl` in `brand.js`).
+
+## The waitlist
+
+Every "Join the waitlist" button leads to the form in the closing section (`#waitlist`). The form
+posts to a Cloudflare Worker with a D1 database, kept in `waitlist-worker/` (see its README for
+deploying it and downloading the list). Without JavaScript the form is a plain post, and the Worker
+sends the visitor back to `#joined` or `#not-joined`, which CSS shows. `waitlist.js` posts it in
+place and adds the plan (the button's `data-subject`) and `?ref=` from the page address, so
+`https://…/?ref=t1` counts sign-ups from that link. Until `waitlist-worker/deploy.sh` has written the
+Worker address into the form's `action` (it starts as `https://WAITLIST_URL/join`), the form falls
+back to an email.
 
 ## The GitHub link and its star count
 
@@ -32,9 +44,9 @@ The top bar and the footer link to the repo in `BRAND.githubRepo` (`brand.js`; t
 count: the visitor's browser asks `api.github.com` once, without cookies or a referrer, and keeps the
 answer in `localStorage` for an hour. If the request fails, or the repo is private or missing, no
 count shows and the link reads as a plain link. This request sends the visitor's IP address to
-GitHub, which is why the page no longer says it makes no third-party requests. The repo is a
-placeholder until the owner names the public one: change `githubRepo`, and the `href` and text of
-the three GitHub links in `index.html`, together.
+GitHub, which is why the page no longer says it makes no third-party requests. The repo is
+`tamari-studio/tamari`; to change it, change `githubRepo` and the `href` and text of the three
+GitHub links in `index.html` together.
 
 ## llms.txt
 
