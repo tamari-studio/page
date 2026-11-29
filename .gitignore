@@ -1,2 +1,9 @@
 # Screenshots and motion sheets from review rounds; too large for the repo.
 .preview/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example

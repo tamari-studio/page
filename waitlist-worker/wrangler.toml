@@ -7,13 +7,13 @@ workers_dev = true
 # The pages that may post to /join, each with the page URL a form post without JavaScript returns to.
 # Add an origin here (and redeploy) when the page moves.
 [vars]
-PAGES = '{"https://tamari-studio.github.io":"https://tamari-studio.github.io/page/","https://tamari.studio":"https://tamari.studio/","https://www.tamari.studio":"https://tamari.studio/"}'
+PAGES = '{"https://tamari-studio.lej-103.workers.dev":"https://tamari-studio.lej-103.workers.dev/","https://tamari-studio.github.io":"https://tamari-studio.github.io/page/","https://tamari.studio":"https://tamari.studio/","https://www.tamari.studio":"https://tamari.studio/"}'
 
 # deploy.sh creates the database (EU jurisdiction) and writes its id here.
 [[d1_databases]]
 binding = "DB"
 database_name = "tamari-waitlist"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "f21c4d85-41af-439f-a18c-59e22b7a6557"
 migrations_dir = "migrations"
 
 # At most 5 posts to /join per visitor IP per minute.

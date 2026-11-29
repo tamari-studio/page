@@ -4,7 +4,7 @@
 # Worker address into ../index.html; commit both.
 set -euo pipefail
 cd "$(dirname "$0")"
-WRANGLER=(npx --yes wrangler@4)
+WRANGLER=(npx --yes wrangler@4 --config wrangler.toml)
 KEYCHAIN=tamari-waitlist-export
 
 "${WRANGLER[@]}" whoami >/dev/null 2>&1 || { echo "Not logged in to Cloudflare. Run: npx wrangler login" >&2; exit 1; }
