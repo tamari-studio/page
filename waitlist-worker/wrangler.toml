@@ -7,7 +7,7 @@ workers_dev = true
 # The pages that may post to /join, each with the page URL a form post without JavaScript returns to.
 # Add an origin here (and redeploy) when the page moves.
 [vars]
-PAGES = '{"https://tamari-studio.pages.dev":"https://tamari-studio.pages.dev/","https://tamari.studio":"https://tamari.studio/","https://www.tamari.studio":"https://tamari.studio/"}'
+PAGES = '{"https://tamari-studio.github.io":"https://tamari-studio.github.io/page/","https://tamari-studio.pages.dev":"https://tamari-studio.pages.dev/","https://tamari.studio":"https://tamari.studio/","https://www.tamari.studio":"https://tamari.studio/"}'
 
 # deploy.sh creates the database (EU jurisdiction) and writes its id here.
 [[d1_databases]]
