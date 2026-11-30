@@ -13,14 +13,15 @@ Only go there if the user asks for that; otherwise this guide is the one.
 
 ## 1. Docker
 
-Tamari needs **Docker with Docker Compose v2**, plus `git` and `openssl`.
+Tamari needs **Docker with Docker Compose v2 or later**, plus `git` and `openssl`.
 
 - `docker compose version` fails → Docker isn't installed. Ask the user to install
   Docker Desktop (https://docs.docker.com/desktop/), then continue.
 - `docker info` fails → Docker isn't running. On a Mac, `open -a Docker`, then wait
   until `docker info` works (up to a minute).
 
-Docker needs at least **2 GB of memory** and about 3 GB of free disk.
+Docker needs at least **2 GB of memory** (`docker info --format '{{.MemTotal}}'`, in bytes)
+and about 3 GB of free disk.
 
 ## 2. Already installed?
 
@@ -46,6 +47,9 @@ Then clone that tag — a release tag, never `main`:
 ```
 git clone --depth 1 --branch <tag> https://github.com/tamari-studio/tamari.git ~/tamari
 ```
+
+Git warns that the tag "is not a commit" and that you are in "detached HEAD". Both are
+expected for a release tag; carry on.
 
 If `~/tamari` exists and isn't a Tamari clone, ask the user where to put it instead.
 
@@ -87,7 +91,8 @@ Tell the user Tamari is running and give them:
 
 - the address, **http://localhost:13390**
 - the **sign-in link** the script printed. It works once, within an hour. For a new
-  one, run the *existing install* command again.
+  one, run the *existing install* command again. The link signs in as the owner:
+  give it only to the user, and don't write it into files, commits or issues.
 
 Also tell them:
 
