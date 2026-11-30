@@ -6,5 +6,5 @@ set -euo pipefail
 cd "$(dirname "$0")"
 dist=$(mktemp -d)
 trap 'rm -rf "$dist"' EXIT
-rsync -a --exclude='*.md' --exclude='*.sh' --exclude='waitlist-worker' --exclude='wrangler.jsonc' --exclude='.*' ./ "$dist/"
+rsync -a --include='INSTALL.md' --exclude='*.md' --exclude='*.sh' --exclude='waitlist-worker' --exclude='wrangler.jsonc' --exclude='.*' ./ "$dist/"
 npx --yes wrangler@4 pages deploy "$dist" --project-name tamari-studio --branch main --commit-hash "$(git rev-parse HEAD)" --commit-message "$(git log -1 --format=%s)" --commit-dirty=true

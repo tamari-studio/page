@@ -5,109 +5,25 @@
 > a sentence, a coding agent (Claude Code, Codex and similar) builds it as a page or
 > a dashboard card, and the team keeps what people use. Tools are grouped in spaces,
 > one per area of work; a space has pages, cards and server code that reads your data.
-> Tamari runs on your machine or on your own hosting. Bun is the runtime.
+> Tamari runs on your machine or on your own hosting. Open source. Bun is the runtime.
 
-Tamari is open source: https://github.com/tamari-studio/tamari
-Install a release tag, not `main`. This prints the newest tag (for example `v1.1.0`):
+## Setup
 
-```
-git ls-remote --tags --refs --sort=-v:refname https://github.com/tamari-studio/tamari.git | head -1 | sed 's#.*refs/tags/##'
-```
+- [Agent install guide](https://tamari-studio.pages.dev/INSTALL.md): for an agent
+  (Claude Code, Codex and similar) setting up Tamari on this computer with Docker.
+- [Team repositories](https://github.com/tamari-studio/tamari/blob/main/docs/org-repos.md):
+  installing Tamari into a team's own repository, with a hosted database.
 
-## Choose a path
-
-Ask your human first, in one message:
-
-1. "Is this just for you on this Mac, or for your team, kept in your team's own repository?"
-2. "Which email address should own it?"
-
-Just for them, or no clear answer: use A. For a team with its own repository: use B.
-
-## A. Install locally with Docker (quickest)
-
-What you need: Docker with Docker Compose v2 (Docker Desktop open on a Mac),
-`git` and `openssl`. Give Docker at least 2 GB of memory and 3 GB of disk.
-Check with `docker info` before you start.
-
-Clone into `~/tamari` unless your human names another folder:
+Manual, with Docker (`<tag>` is the newest release, such as `v1.1.0`):
 
 ```
 git clone --depth 1 --branch <tag> https://github.com/tamari-studio/tamari.git ~/tamari
-cd ~/tamari
-printf '\n%s\n' "<owner email>" | ./selfhost/install.sh
+cd ~/tamari && ./selfhost/install.sh
 ```
-
-- Always pipe the answers in as above. The script asks two questions (the address,
-  where an empty line means http://localhost:13390, and the owner's email). Without
-  a terminal, a plain `./selfhost/install.sh` stops at the first question and exits.
-- The first run builds and starts Tamari and its own database. It takes up to 10
-  minutes: run it in the background or with a timeout of at least 15 minutes.
-- It writes `selfhost/.env` with new random keys and ends by printing a sign-in link.
-  Give your human the address and the link. The link works once, within an hour.
-- For a new link later, run it again. The script then asks only for the email, so
-  send one line: `printf '%s\n' "<owner email>" | ./selfhost/install.sh`
-  It keeps the keys and the data.
-- Keep `selfhost/.env` private and never commit it. Never run `docker compose down -v`:
-  it deletes the database.
-- Other people can sign in with an emailed code only after the `SMTP_*` values in
-  `selfhost/.env` are filled in (then `docker compose up -d` in `selfhost/`).
-
-## B. Install for a team, from its own repository
-
-The team keeps its own repository (the company repo, not the Tamari source), and
-Tamari installs a release into a gitignored folder in it. Tamari runs on the Mac
-and uses a hosted Supabase project as its database. Run every `tamari` step from
-the root of the team's repository.
-
-What you need on the Mac: Bun, Docker Desktop (open), `git`, and the Supabase CLI
-logged in (`supabase login`, or `SUPABASE_ACCESS_TOKEN` set).
-
-Ask your human for these, and wait until they are done:
-
-- A short name (slug, such as `acme`), a title (`Acme`) and a free port (`13400`).
-- The Supabase project ref (the id in the project's URL). If they have no project,
-  they make one at https://supabase.com/dashboard. Don't create one yourself: it costs money.
-- In that project's dashboard: add `miso` and `app` under Settings, API, Exposed schemas.
-- `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` in `.env` at the
-  root of the team's repository (Project Settings, API Keys). They write that file
-  themselves; don't ask them to paste secrets into the chat. Never commit `.env`.
-
-Then, in this order:
-
-```
-git clone --depth 1 --branch <tag> https://github.com/tamari-studio/tamari.git /tmp/tamari-boot
-cd <team repo>
-bun /tmp/tamari-boot/cli/tamari.ts init --name <slug> --title "<Title>" --port <port> --supabase <project ref>
-bun /tmp/tamari-boot/cli/tamari.ts install --yes
-cd .tamari/shell && bun run supabase:setup && cd ../..
-```
-
-- `init` only writes config (`.tamari/`) and refuses to run where `.tamari/` exists.
-- `install` fetches the pinned release, builds it, applies the database migrations to
-  the hosted project, and starts Tamari on http://localhost:<port>. Tell your human
-  that it changes their database before you run it; `--yes` answers its question,
-  which you can't answer without a terminal. It takes several minutes: use a long
-  timeout. It adds the `tamari` command; use `tamari` after this.
-- `supabase:setup` makes the service accounts, once per project.
-- Commit `.tamari/` (not `.env`). Tell your human the address. The first person to
-  sign in becomes the owner, so it must be them. Supabase's own mail reaches only
-  the members of their Supabase organization: for anyone else, they set up SMTP in
-  the project (Authentication, Emails, SMTP settings).
-
-Later: `tamari status` shows the version and whether it runs, `tamari update` moves
-to the newest release (and rolls back if it doesn't come up), `tamari template add
-<type>` adds a starter space.
-
-Hosting on Vercel instead of the Mac (`tamari provision`, `--runtime vercel`) creates
-paid projects and needs more setup: read `docs/org-repos.md` in the clone, show your
-human the dry run and get a yes before anything runs with `--yes`.
 
 ## Links
-
-The docs below are on `main`. The same files are in your clone, matching your tag.
 
 - Site: https://tamari-studio.pages.dev/
 - Source: https://github.com/tamari-studio/tamari
 - Self-hosting guide: https://github.com/tamari-studio/tamari/blob/main/selfhost/README.md
-- Team repositories: https://github.com/tamari-studio/tamari/blob/main/docs/org-repos.md
 - Contact: info@sunseekerlabs.dk
