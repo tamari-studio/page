@@ -7,41 +7,81 @@
 > one per area of work; a space has pages, cards and server code that reads your data.
 > Tamari runs on your machine or on your own hosting. Bun is the runtime.
 
-Tamari is in early access. The source and the CLI are not public yet, so the steps
-below work only for a team that has been given access. Without access, send your
-human to https://tamari-studio.pages.dev/#start (or info@sunseekerlabs.dk)
-and stop there.
-
-## Setup (for an agent)
-
-What you need on the Mac: Bun, Docker Desktop (open) and the Supabase CLI.
-
-Run everything from the root of the team's own repository (the company repo, not
-the Tamari source). Before the first install there is no `tamari` command yet: run
-the CLI with Bun from a clone of a Tamari release tag (`bun <clone>/cli/tamari.ts`),
-and use `tamari` after that.
+Tamari is open source: https://github.com/tamari-studio/tamari
+Install a release tag, not `main`. The newest tag:
 
 ```
-tamari init --name <slug> --port <port> [--title "<Team name>"] [--runtime local|vercel|docker]
-tamari install
+git ls-remote --tags --sort=-v:refname https://github.com/tamari-studio/tamari.git | head -1
 ```
 
-- `tamari init` only writes config: `.tamari/` (settings, release pin, migrations).
+There are two ways to install. If your human says "install Tamari locally" or
+"try Tamari", use A. If they want Tamari for their team or company, with its
+spaces kept in the team's own repository, use B.
+
+## A. Install locally with Docker (quickest)
+
+What you need: Docker with Docker Compose v2 (Docker Desktop open on a Mac),
+`git` and `openssl`. Give Docker at least 2 GB of memory and 3 GB of disk.
+
+```
+git clone --depth 1 --branch <newest tag> https://github.com/tamari-studio/tamari.git
+cd tamari
+./selfhost/install.sh
+```
+
+- The script asks two questions: the address (press Enter for
+  http://localhost:13390) and the owner's email address. Ask your human for the
+  email. To answer without a prompt: `printf '\n%s\n' "<owner email>" | ./selfhost/install.sh`
+- It writes `selfhost/.env` with new random keys, builds and starts Tamari and its
+  own database, and prints a sign-in link. The first build takes a few minutes.
+- Give your human the address and the sign-in link. The link works once, within an
+  hour. Run `./selfhost/install.sh` again for a new link; it keeps the keys and data.
+- Keep `selfhost/.env` private and never commit it. Never run `docker compose down -v`:
+  it deletes the database.
+- Other people can sign in with an emailed code only after the `SMTP_*` values in
+  `selfhost/.env` are filled in (then `docker compose up -d` in `selfhost/`).
+
+## B. Install for a team, from its own repository
+
+The team keeps its own repository (the company repo, not the Tamari source), and
+Tamari installs a release into a gitignored folder in it. Run everything from the
+root of that repository.
+
+What you need on the Mac: Bun, Docker Desktop (open), the Supabase CLI and a
+hosted Supabase project.
+
+Before the first install there is no `tamari` command yet. Clone the release tag
+somewhere else and run the CLI with Bun from that clone:
+
+```
+git clone --depth 1 --branch <newest tag> https://github.com/tamari-studio/tamari.git /tmp/tamari-boot
+bun /tmp/tamari-boot/cli/tamari.ts init --name <slug> --port <port> [--title "<Team name>"] [--supabase <project ref>] [--runtime local|vercel|docker]
+bun /tmp/tamari-boot/cli/tamari.ts install
+```
+
+- `init` only writes config: `.tamari/` (settings, release pin, migrations).
   `--runtime vercel` also writes a deploy workflow, `--runtime docker` a Dockerfile.
   It installs and starts nothing, and refuses to run where `.tamari/` already exists.
 - Put SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and SUPABASE_SECRET_KEY in `.env` at the
-  repo root. Never commit `.env`. Ask your human for these keys; don't ask them to
+  repo root. They are in the Supabase dashboard under Project Settings, API Keys.
+  Never commit `.env`. Ask your human to put the keys there; don't ask them to
   paste secrets into the chat.
-- `tamari install` fetches the pinned release, builds it, asks before it changes a
-  hosted database, and (runtime local) starts Tamari on http://localhost:<port>. It
-  also adds the `tamari` command.
-- Tell your human the address. They sign in with an emailed code; the first person to
-  sign in becomes the owner.
+- A new Supabase project needs a one-time setup (exposed schemas, service accounts
+  and the owner's account). `tamari provision` does it; see `docs/org-repos.md` in
+  the clone. Without `--yes` it is a dry run.
+- `install` fetches the pinned release, builds it, asks before it changes a hosted
+  database, and (runtime local) starts Tamari on http://localhost:<port>. It also
+  adds the `tamari` command; use `tamari` after that.
+- Tell your human the address. They sign in with an emailed code.
 
 Later: `tamari status` shows the version and whether it runs, `tamari update` moves
-to the newest release (and rolls back if it doesn't come up).
+to the newest release (and rolls back if it doesn't come up), `tamari template add
+<type>` adds a starter space.
 
 ## Links
 
 - Site: https://tamari-studio.pages.dev/
+- Source: https://github.com/tamari-studio/tamari
+- Self-hosting guide: https://github.com/tamari-studio/tamari/blob/main/selfhost/README.md
+- Team repositories: https://github.com/tamari-studio/tamari/blob/main/docs/org-repos.md
 - Contact: info@sunseekerlabs.dk

@@ -52,5 +52,5 @@ GitHub links in `index.html` together.
 
 ## llms.txt
 
-`llms.txt` tells coding agents what Tamari is and how to set it up with `tamari init` (the CLI is
-still named `miso` today; the rename follows). The footer links to it. Keep it in step with the CLI.
+`llms.txt` tells coding agents what Tamari is and how to install it: locally with Docker
+(`selfhost/install.sh`) or into a team's own repo with `tamari init` and `tamari install`. The footer links to it. Keep it in step with the CLI.
